@@ -1,132 +1,150 @@
 import { useState } from "react";
 
-function Onboarding() {
-  const [gender, setGender] = useState("Male");
-  const [age, setAge] = useState("");
-  const [feet, setFeet] = useState("");
-  const [inches, setInches] = useState("");
-  const [weight, setWeight] = useState("");
-  const [units, setUnits] = useState("lbs");
+function Onboarding({ onSave, initialProfile = null }) {
+  const [name, setName] = useState(initialProfile?.name || "");
+  const [gender, setGender] = useState(initialProfile?.gender || "Male");
+  const [age, setAge] = useState(initialProfile?.age || "");
+  const [feet, setFeet] = useState(initialProfile?.feet || "");
+  const [inches, setInches] = useState(initialProfile?.inches ?? "");
+  const [weight, setWeight] = useState(initialProfile?.weight || "");
+  const [units, setUnits] = useState(initialProfile?.units || "lbs");
 
-  const saveProfile = () => {
+  function handleSubmit(event) {
+    event.preventDefault();
+
     const profile = {
+      name: name.trim(),
       gender,
-      age,
-      feet,
-      inches,
-      weight,
+      age: Number(age),
+      feet: Number(feet),
+      inches: Number(inches),
+      weight: Number(weight),
       units,
     };
 
-    localStorage.setItem(
-      "profile",
-      JSON.stringify(profile)
-    );
-
-    alert("Profile Saved!");
-  };
+    onSave(profile);
+  }
 
   return (
-    <div>
-      <h2>Welcome to Fitness Tracker</h2>
+    <div style={{ maxWidth: "500px", margin: "40px auto" }}>
+      <h1>Fitness Tracker</h1>
+      <h2>{initialProfile ? "Edit Your Profile" : "Welcome! Let's Get Started"}</h2>
 
-      <div>
-        <label>Gender</label>
-        <br />
+      <form onSubmit={handleSubmit}>
+        <label>
+          Name
+          <input
+            type="text"
+            Placeholder="Enter your name"
+            required
+            maxLength="50"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+          />
+        </label>
 
-        <select
-          value={gender}
-          onChange={(e) =>
-            setGender(e.target.value)
-          }
-        >
-          <option>Male</option>
-          <option>Female</option>
-        </select>
-      </div>
+        <br /><br />
 
-      <br />
+        <label>
+          Gender
+          <select
+            value={gender}
+            onChange={(e) => setGender(e.target.value)}
+          >
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+          </select>
+        </label>
 
-      <div>
-        <label>Age</label>
-        <br />
+        <br /><br />
 
-        <input
-          type="number"
-          value={age}
-          onChange={(e) =>
-            setAge(e.target.value)
-          }
-        />
-      </div>
+        <label>
+          Age
+          <input
+            type="number"
+            min="1"
+            max="120"
+            required
+            value={age}
+            onChange={(e) => setAge(e.target.value)}
+          />
+        </label>
 
-      <br />
+        <br /><br />
 
-      <div>
-        <label>Height (feet)</label>
-        <br />
+        <label>
+          Height (feet)
+          <input
+            type="number"
+            min="0"
+            max="8"
+            required
+            value={feet}
+            onChange={(e) => setFeet(e.target.value)}
+          />
+        </label>
 
-        <input
-          type="number"
-          value={feet}
-          onChange={(e) =>
-            setFeet(e.target.value)
-          }
-        />
-      </div>
+        <br /><br />
 
-      <br />
+        <label>
+          Height (inches)
+          <input
+            type="number"
+            min="0"
+            max="11"
+            required
+            value={inches}
+            onChange={(e) => setInches(e.target.value)}
+          />
+        </label>
 
-      <div>
-        <label>Height (inches)</label>
-        <br />
+        <br /><br />
 
-        <input
-          type="number"
-          value={inches}
-          onChange={(e) =>
-            setInches(e.target.value)
-          }
-        />
-      </div>
+        <label>
+          Weight ({units})
+          <input
+            type="number"
+            min="1"
+            max="1500"
+            step="0.1"
+            required
+            value={weight}
+            onChange={(e) => setWeight(e.target.value)}
+          />
+        </label>
 
-      <br />
+        <br /><br />
 
-      <div>
-        <label>Weight</label>
-        <br />
+        <label>
+          Preferred Units
+          <select
+            value={units}
+            onChange={(e) => {
+              const nextUnits = e.target.value;
 
-        <input
-          type="number"
-          value={weight}
-          onChange={(e) =>
-            setWeight(e.target.value)
-          }
-        />
-      </div>
+              if (weight !== "") {
+                const converted =
+                  nextUnits === "kg"
+                    ? Number(weight) / 2.2046226218
+                    : Number(weight) * 2.2046226218;
 
-      <br />
+                setWeight(String(Math.round(converted * 10) / 10));
+              }
 
-      <div>
-        <label>Units</label>
-        <br />
+              setUnits(nextUnits);
+            }}
+          >
+            <option value="lbs">lbs</option>
+            <option value="kg">kg</option>
+          </select>
+        </label>
 
-        <select
-          value={units}
-          onChange={(e) =>
-            setUnits(e.target.value)
-          }
-        >
-          <option>lbs</option>
-          <option>kg</option>
-        </select>
-      </div>
+        <br /><br />
 
-      <br />
-
-      <button onClick={saveProfile}>
-        Save Profile
-      </button>
+        <button type="submit">
+          Save Profile
+        </button>
+      </form>
     </div>
   );
 }
