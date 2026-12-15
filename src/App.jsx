@@ -42,7 +42,7 @@ function App() {
         </button>
       </header>
 
-      <Dashboard />
+      <Dashboard profile={profile} />
 
       <section>
         <h2>Your Profile</h2>
