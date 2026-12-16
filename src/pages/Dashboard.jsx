@@ -1,13 +1,36 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+// Dashboard components and storage helpers
 import ExerciseSearch from "../components/ExerciseSearch";
 import WorkoutCard from "../components/WorkoutCard";
+import {
+  saveCurrentWorkout,
+  loadCurrentWorkout,
+  clearCurrentWorkout,
+  saveCompletedWorkout,
+  loadWorkoutHistory
+} from "../utils/workoutStorage";
+import WorkoutHistory from "../components/WorkoutHistory";
 
 function Dashboard({ profile }) {
-  const [selectedExercises, setSelectedExercises] = useState([]);
+  // Restore the active workout and recent workout history when the dashboard loads
+  const [selectedExercises, setSelectedExercises] = useState(
+  () => loadCurrentWorkout()
+  );
 
+  const [workoutHistory, setWorkoutHistory] = useState(
+    () => loadWorkoutHistory()
+  );
+
+  // Automatically save whenever the workout changes
+  useEffect(() => {
+    saveCurrentWorkout(selectedExercises);
+  }, [selectedExercises]);
+
+  // Apply the user's measurement and body-weight preferences to the dashboard
   const units = profile?.units || "lbs";
   const bodyWeight = Number(profile?.weight) || 0;
 
+  // Exercise management: add, remove, and update exercises in the active workout
   function addExercise(exercise) {
     const newExercise = {
       ...exercise,
@@ -45,6 +68,7 @@ function Dashboard({ profile }) {
     );
   }
 
+  // Workout totals used for the live summary and completed workout record
   const totalSets = selectedExercises.reduce(
     (total, exercise) => total + exercise.sets.length,
     0
@@ -90,13 +114,56 @@ function Dashboard({ profile }) {
     )
   ];
 
+  // Complete the workout: validate, save, refresh history, and reset the current session
+  function finishWorkout() {
+    if (selectedExercises.length === 0) {
+      alert("Add at least one exercise before finishing.");
+      return;
+    }
+
+    const completedWorkout = {
+      id: crypto.randomUUID(),
+      date: new Date().toISOString(),
+      exercises: structuredClone(selectedExercises),
+      totalSets,
+      totalReps,
+      totalVolume,
+      musclesWorked,
+      units
+    };
+
+    try {
+      saveCompletedWorkout(completedWorkout);
+    } catch (error) {
+      console.error("Could not save workout:", error);
+      alert("Workout could not be saved.");
+      return;
+    }
+
+    setWorkoutHistory(loadWorkoutHistory());
+    setSelectedExercises([]);
+    clearCurrentWorkout();
+
+    alert("WORKOUT COMPLETE! NEW SESSION SAVED!");
+  }
+
   return (
     <main>
       <h1>Workout Dashboard</h1>
 
+      {/* Exercise search: find an exercise and add it to the current workout */}
       <ExerciseSearch onAddExercise={addExercise} />
 
+      {/* Current workout: display the workout title and active exercise cards */}
       <h2>Current Workout</h2>
+
+      <button
+        type="button"
+        onClick={finishWorkout}
+        disabled={selectedExercises.length === 0}
+      >
+        FINISH WORKOUT
+      </button>
 
       {selectedExercises.length === 0 ? (
         <p>No exercises added yet.</p>
@@ -115,6 +182,7 @@ function Dashboard({ profile }) {
         ))
       )}
 
+      {/* Workout summary: show calculated totals and muscles worked */}
       <section>
         <h2>Workout Summary</h2>
 
@@ -143,6 +211,7 @@ function Dashboard({ profile }) {
             : "None yet"}
         </p>
       </section>
+      <WorkoutHistory workouts={workoutHistory} />
     </main>
   );
 }
