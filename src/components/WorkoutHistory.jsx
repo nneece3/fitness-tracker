@@ -10,7 +10,7 @@ function WorkoutHistory({ workouts }) {
           <div
             key={workout.id}
             style={{
-              border: "2px solid #39ff14",
+              border: "1px solid #e5e5e5",
               padding: "20px",
               marginBottom: "15px"
             }}

@@ -44,19 +44,6 @@ function App() {
 
       <Dashboard profile={profile} />
 
-      <section>
-        <h2>Your Profile</h2>
-
-        <p>Name: {profile.name || "Not provided"}</p>
-        <p>Gender: {profile.gender}</p>
-        <p>Age: {profile.age}</p>
-        <p>
-          Height: {profile.feet} ft {profile.inches} in
-        </p>
-        <p>
-          Weight: {profile.weight} {profile.units}
-        </p>
-      </section>
     </div>
   );
 }

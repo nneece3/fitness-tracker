@@ -61,7 +61,7 @@ function ExerciseSearch({ onAddExercise }) {
         <div
           key={exercise.id}
           style={{
-            border: "1px solid #39ff14",
+            border: "1px solid #e5e5e5",
             padding: "15px",
             marginBottom: "10px"
           }}

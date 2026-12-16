@@ -1,0 +1,117 @@
+/* PAGE BACKGROUND */
+
+body {
+  background: #f5f5f5;
+  color: #171717;
+}
+
+/* MAIN DASHBOARD */
+
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 1fr 2.15fr 1fr;
+  gap: 20px;
+
+  width: 92%;
+  max-width: 1200px;
+
+  margin: 30px auto;
+  align-items: start;
+}
+
+/* LEFT AND RIGHT SIDEBARS */
+
+.dashboard-sidebar {
+  min-width: 0;
+}
+
+/* CENTER CONTENT */
+
+.dashboard-main {
+  min-width: 0;
+}
+
+/* CARDS */
+
+.dashboard-card {
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+
+  padding: 20px;
+  margin-bottom: 20px;
+
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+/* HEADINGS */
+
+.dashboard-card h2 {
+  font-size: 17px;
+  color: #171717;
+  margin-top: 0;
+}
+
+.dashboard-card h3 {
+  font-size: 14px;
+  color: #171717;
+}
+
+/* BUTTONS */
+
+.dashboard-layout button {
+  background: #fc4c02;
+  color: #ffffff;
+  border: 1px solid #fc4c02;
+  border-radius: 4px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.dashboard-layout button:hover {
+  background: #d94000;
+  color: #ffffff;
+}
+
+/* INPUTS */
+
+.dashboard-layout input,
+.dashboard-layout select {
+  background: #ffffff;
+  color: #171717;
+
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+
+  padding: 10px;
+  max-width: 100%;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+
+  .dashboard-layout {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  .dashboard-sidebar:last-child {
+    grid-column: 1 / -1;
+  }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+    width: 95%;
+  }
+
+  .dashboard-sidebar:last-child {
+    grid-column: auto;
+  }
+
+}

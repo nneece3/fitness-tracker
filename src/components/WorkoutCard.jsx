@@ -56,7 +56,7 @@ function WorkoutCard({
   return (
     <div
       style={{
-        border: "2px solid #39ff14",
+        border: "1px solid #e5e5e5",
         padding: "20px",
         marginBottom: "20px"
       }}

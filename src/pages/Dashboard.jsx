@@ -10,6 +10,7 @@ import {
   loadWorkoutHistory
 } from "../utils/workoutStorage";
 import WorkoutHistory from "../components/WorkoutHistory";
+import "./DashboardLayout.css";
 
 function Dashboard({ profile }) {
   // Restore the active workout and recent workout history when the dashboard loads
@@ -147,73 +148,152 @@ function Dashboard({ profile }) {
     alert("WORKOUT COMPLETE! NEW SESSION SAVED!");
   }
 
-  return (
-    <main>
-      <h1>Workout Dashboard</h1>
+  
+   return (
+  <div className="dashboard-layout">
 
-      {/* Exercise search: find an exercise and add it to the current workout */}
-      <ExerciseSearch onAddExercise={addExercise} />
+    {/* LEFT SIDEBAR */}
 
-      {/* Current workout: display the workout title and active exercise cards */}
-      <h2>Current Workout</h2>
+    <aside className="dashboard-sidebar">
 
-      <button
-        type="button"
-        onClick={finishWorkout}
-        disabled={selectedExercises.length === 0}
-      >
-        FINISH WORKOUT
-      </button>
+      <div className="dashboard-card">
 
-      {selectedExercises.length === 0 ? (
-        <p>No exercises added yet.</p>
-      ) : (
-        selectedExercises.map((exercise) => (
-          <WorkoutCard
-            key={exercise.workoutId}
-            exercise={exercise}
-            onUpdateSets={updateExerciseSets}
-            onRemove={() =>
-              removeExercise(exercise.workoutId)
-            }
-            bodyWeight={bodyWeight}
-            units={units}
-          />
-        ))
-      )}
+        <h2>ATHLETE PROFILE</h2>
 
-      {/* Workout summary: show calculated totals and muscles worked */}
-      <section>
-        <h2>Workout Summary</h2>
+        <h3>{profile?.name || "Athlete"}</h3>
 
         <p>
-          <strong>Total Exercises:</strong>{" "}
-          {selectedExercises.length}
+          Weight: {profile?.weight} {units}
         </p>
 
         <p>
-          <strong>Total Sets:</strong> {totalSets}
+          Height: {profile?.feet} ft {profile?.inches} in
         </p>
 
         <p>
-          <strong>Total Reps:</strong> {totalReps}
+          Age: {profile?.age}
+        </p>
+
+      </div>
+
+      <div className="dashboard-card">
+
+        <h2>TRAINING STATS</h2>
+
+        <p>Completed Workouts: {workoutHistory.length}</p>
+
+        <p>Total Sets Today: {totalSets}</p>
+
+        <p>Total Reps Today: {totalReps}</p>
+
+      </div>
+
+    </aside>
+
+
+    {/* CENTER WORKOUT AREA */}
+
+    <main className="dashboard-main">
+
+      <div className="dashboard-card">
+
+        <h2>EXERCISE DIRECTORY</h2>
+
+        <ExerciseSearch onAddExercise={addExercise} />
+
+      </div>
+
+
+      <div className="dashboard-card">
+
+        <h2>CURRENT WORKOUT</h2>
+
+        {selectedExercises.length === 0 ? (
+          <p>No exercises added yet.</p>
+        ) : (
+          selectedExercises.map((exercise) => (
+            <WorkoutCard
+              key={exercise.workoutId}
+              exercise={exercise}
+              onUpdateSets={updateExerciseSets}
+              onRemove={() =>
+                removeExercise(exercise.workoutId)
+              }
+              bodyWeight={bodyWeight}
+              units={units}
+            />
+          ))
+        )}
+
+        <button
+          type="button"
+          onClick={finishWorkout}
+          disabled={selectedExercises.length === 0}
+        >
+          FINISH WORKOUT
+        </button>
+
+      </div>
+
+
+      <div className="dashboard-card">
+
+        <h2>WORKOUT SUMMARY</h2>
+
+        <p>Total Exercises: {selectedExercises.length}</p>
+
+        <p>Total Sets: {totalSets}</p>
+
+        <p>Total Reps: {totalReps}</p>
+
+        <p>
+          Total Volume: {totalVolume.toLocaleString()} {units}
         </p>
 
         <p>
-          <strong>Total Volume:</strong>{" "}
-          {totalVolume.toLocaleString()} {units}
-        </p>
-
-        <p>
-          <strong>Main Muscles Worked:</strong>{" "}
+          Main Muscles:{" "}
           {musclesWorked.length
             ? musclesWorked.join(", ")
             : "None yet"}
         </p>
-      </section>
-      <WorkoutHistory workouts={workoutHistory} />
+
+      </div>
+
     </main>
-  );
+
+
+    {/* RIGHT SIDEBAR */}
+
+    <aside className="dashboard-sidebar">
+
+      <div className="dashboard-card">
+
+        <WorkoutHistory workouts={workoutHistory} />
+
+      </div>
+
+
+      <div className="dashboard-card">
+
+        <h2>PERSONAL RECORDS</h2>
+
+        <p>Coming soon</p>
+
+      </div>
+
+
+      <div className="dashboard-card">
+
+        <h2>TRAINING INSIGHTS</h2>
+
+        <p>Progress charts coming soon</p>
+
+      </div>
+
+    </aside>
+
+  </div>
+);
 }
 
 export default Dashboard;
